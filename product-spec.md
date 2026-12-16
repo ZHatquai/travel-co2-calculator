@@ -361,7 +361,7 @@ Not applicable: no login and no access matrix (A1, no database).
 - [x] Tool Architect — interview complete, this spec written to the repo root and confirmed by the builder
 - [ ] Project Governor — CLAUDE.md, PROGRESS.md, checks.md and the `.claude/settings.json` settings file written to the repo from this spec
 - [x] Brand: the `sustainos-brand` skill is installed in Claude Code (no file in the repo needed)
-- [ ] Claude Code's GitHub access works for this repo (a push was refused during the Architect session; see Section 15)
+- [x] Claude Code's GitHub access works for this repo
 - [ ] Type Start in the same session
 
 ---
@@ -382,7 +382,6 @@ Not applicable: no login and no access matrix (A1, no database).
 
 | Question | Who answers it | Blocking? |
 |----------|---------------|-----------|
-| Claude Code's push to GitHub was refused (403) during the Architect session. Reconnect GitHub at claude.ai and make sure the Claude GitHub App is installed on `ZHatquai/travel-co2-calculator`. | Builder | Yes — nothing reaches Netlify until a push works |
 | The five factor values were taken as supplied by the builder and could not be checked against the published 2026 tables during the interview. Check D12 confirms them. | Builder | No — can resolve during build, before relying on the numbers |
 | Edit in place in the row, or load the trip back into the form? | Claude Code proposes in its plan; builder approves | No |
 
