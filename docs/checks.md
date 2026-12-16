@@ -42,11 +42,11 @@ What must be visible and what must happen.
 
 | # | Screen | What must be true | Performed by | Last result |
 |---|--------|-------------------|--------------|-------------|
-| S1 | Calculator, empty | Heading, the form with five fields, the empty-state line, Total 0.00, Download CSV disabled, the source line naming the UK Government GHG Conversion Factors 2026, the car and flight note, the "nothing is saved" reminder | builder, verifier | PASS 2026-12-16 (Claude Code) · PASS 2026-12-16 (verifier) · PASS 2026-12-16 (builder, Deploy Preview) · PASS 2026-12-16 (Claude Code, v1.1) · PASS 2026-12-16 (verifier, v1.1) |
-| S2 | Calculator, with trips | Each row shows date, from → to, mode, km, kg CO2e, Edit and Remove; the total is the most prominent number | builder | PASS 2026-12-16 (builder, Deploy Preview) |
-| S3 | Calculator, on a phone | The form, the list and the total are usable without sideways scrolling | builder | PASS 2026-12-16 (builder, Deploy Preview) |
-| S4 | Look | SustainOS colours, fonts and tone from the brand skill | builder | PASS 2026-12-16 (builder, Deploy Preview) |
-| S5 | Calculator, return and flights | The form shows the Return trip tick box; a return trip is visibly marked; each flight row shows its train comparison line; the "same distance, an estimate" note is on the page; still usable on a phone | builder | PASS 2026-12-16 (Claude Code, v1.1) |
+| S1 | Calculator, empty | Heading, the form with five fields, the empty-state line, Total 0.00, Download CSV disabled, the source line naming the UK Government GHG Conversion Factors 2026, the car and flight note, the "nothing is saved" reminder | builder, verifier | PASS 2026-12-16 (Claude Code) · PASS 2026-12-16 (verifier) · PASS 2026-12-16 (builder, Deploy Preview) · PASS 2026-12-16 (Claude Code, v1.1) · PASS 2026-12-16 (verifier, v1.1) · PASS 2026-12-16 (builder, Deploy Preview, v1.1) |
+| S2 | Calculator, with trips | Each row shows date, from → to, mode, km, kg CO2e, Edit and Remove; the total is the most prominent number | builder | PASS 2026-12-16 (builder, Deploy Preview) · PASS 2026-12-16 (builder, Deploy Preview, v1.1) |
+| S3 | Calculator, on a phone | The form, the list and the total are usable without sideways scrolling | builder | PASS 2026-12-16 (builder, Deploy Preview) · PASS 2026-12-16 (builder, Deploy Preview, v1.1) |
+| S4 | Look | SustainOS colours, fonts and tone from the brand skill | builder | PASS 2026-12-16 (builder, Deploy Preview) · PASS 2026-12-16 (builder, Deploy Preview, v1.1) |
+| S5 | Calculator, return and flights | The form shows the Return trip tick box; a return trip is visibly marked; each flight row shows its train comparison line; the "same distance, an estimate" note is on the page; still usable on a phone | builder | PASS 2026-12-16 (Claude Code, v1.1) · PASS 2026-12-16 (builder, Deploy Preview, v1.1) |
 
 ## Refusal checks
 Not applicable: no database, no login.

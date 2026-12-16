@@ -43,9 +43,7 @@ column; ran D1–D11, D13–D20, S1, S5 in headless Chromium (all pass).
 [Rule: 3–5 lines maximum. Replace each session — what was built, changed, or fixed.]
 
 ## Remaining work
-- [ ] Draft pull request; builder's rows (S1–S5) on the Deploy Preview; Claude Code
-      marks it ready when they pass; the builder merges. Claude Code never merges
-      (v1.1 revision)
+- [ ] Builder merges pull request 5 (GitHub deletes the branch); main deploys v1.1.
 [Rule: completed items leave this list and are absorbed into Current state. This
 list only shrinks.]
 
@@ -61,6 +59,7 @@ GETs for the Poppins font from Google. Verdict: ready for the builder's checks.
 2026-12-16 verifier, v1.1 (fresh context, headless Chromium): D1–D11, D13–D20, S1 PASS;
 S5 seen as expected (builder's row); no key values; no storage; no fetch/XHR; only
 Poppins GETs. Verdict: ready for the builder's checks (S1–S5).
+2026-12-16 builder, v1.1 (Deploy Preview): S1, S2, S3, S4, S5 PASS ("all pass").
 [Rule: the verifier's report per phase and per branch, with the date: one
 line per row, PASS or FAIL, and the builder's rows as performed. Kept, never cleared;
 the handover package copies it. A FAIL is fixed in the tool and re-run, never edited
