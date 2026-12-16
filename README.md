@@ -38,9 +38,6 @@ Repository: `travel-co2-calculator`.
 | `netlify.toml` | How the hosting service publishes the site: only the `site/` folder | Claude Code | The stack changes |
 | `site/` | The page itself: `index.html`, styles, script, and `factors.js`, the one file that holds the five emission factors, their source and year | Claude Code | Every build; a factor change touches `factors.js` only |
 
-Until the first build session, `intent.md`, `product-spec.md` and `checks.md` sit at
-the repo root; the first session moves them into `docs/`.
-
 Nothing secret is in this repo. The tool uses no keys and no database.
 
 ## How a change travels

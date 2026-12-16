@@ -4,8 +4,8 @@
 > anything. Update it at every save point. Replace content — do not append.
 > History lives in git.
 
-**Session:** 0 — build not started
-**Last updated:** 2026-12-16 — by Project Governor, pre-build
+**Session:** 1
+**Last updated:** 2026-12-16 — by Claude Code, session 1
 **Live URL:** none yet [Rule: fill in after the first successful deploy]
 **First deploy:** not yet [Rule: the date the first pull request was merged with all
 builder checks passing; a record only]
@@ -14,14 +14,22 @@ that stage's items are absorbed into Current state. The stage is decided by what
 exists, never by a week or a version number.]
 
 ## Plan for this session
-None yet. [Rule: Claude Code opens in plan mode, states the lane (fix / change),
+Session 1, lane: fix (build v1.0 as specced). Approved by the builder 2026-12-16.
+1. First Session Setup: docs/ moves, netlify.toml (publish site/), GitHub setting.
+2. site/factors.js: the five modes, factors, unit basis, source name and year.
+3. Calculator page (index.html, styles.css, app.js): form with validation, list
+   with edit and remove, total, source line, notes, SustainOS light look.
+4. CSV export in the browser. 5. Run D1–D11, D13 and S1 where visible; verifier.
+6. Netlify connect, draft pull request, builder rows D12, S1–S4, ready, merge.
+[Rule: Claude Code opens in plan mode, states the lane (fix / change),
 proposes the plan, and writes the approved plan here (3–8 lines: what changes, in
 what order, which rows of docs/checks.md prove it). Replaced each session. A change
 whose spec version has not moved is not planned here; it goes to the Tool Architect.]
 
 ## Current state
-Nothing built. Repo contains CLAUDE.md, PROGRESS.md, README.md, OWNER-CARD.md,
-product-spec.md, intent.md, checks.md, .claude/settings.json.
+Nothing built yet. Documents in docs/ (intent.md, product-spec.md, checks.md);
+netlify.toml publishes site/. Root: CLAUDE.md, PROGRESS.md, README.md,
+OWNER-CARD.md, .claude/settings.json.
 [Rule: this section describes what exists and works right now — never what is
 planned. Completed checklist items get absorbed here in compressed form.]
 
@@ -30,9 +38,6 @@ None — the first build session has not happened yet.
 [Rule: 3–5 lines maximum. Replace each session — what was built, changed, or fixed.]
 
 ## Remaining work
-- [ ] First Session Setup: create docs/, move the spec, the intent note and checks.md
-      into it and check each is there, write netlify.toml (publish site/), commit
-      (see CLAUDE.md Session Protocol)
 - [ ] Session 1, before any build work: the builder ticks Automatically delete head
       branches in the repo's Settings → General and says done
 - [ ] Build Calculator (the only page) — the factors file, the add-trip form, the
