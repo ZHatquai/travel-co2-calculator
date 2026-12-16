@@ -1,6 +1,6 @@
 # Product Spec — Business Travel CO2 Calculator
 
-**Version:** 1.0
+**Version:** 1.1
 **Date:** 16 December 2026
 **Author:** Zyad Hatquai
 **Status:** Confirmed
@@ -12,13 +12,13 @@
 
 **Tool name:** Business Travel CO2 Calculator
 
-**What it does:** A one-page calculator. The user adds business trips (date, from, to, travel mode, distance in km), sees the kg CO2e of each trip and the running total of all trips, can edit or remove any trip, and can download the list as a CSV. Nothing is saved.
+**What it does:** A one-page calculator. The user adds business trips (date, from, to, travel mode, distance in km, and whether it is a return trip), sees the kg CO2e of each trip and the running total of all trips, sees for each flight what the same trip would emit by train, can edit or remove any trip, and can download the list as a CSV. Nothing is saved.
 
 **Who uses it:** Zyad Hatquai, alone, for his own business travel. Opened through the public Netlify link; no login.
 
 **Why it exists:** To get a correct, source-backed CO2e figure for business trips in seconds, using one fixed set of official emission factors (UK Government GHG Conversion Factors 2026) instead of ad hoc spreadsheet maths.
 
-**Build status:** First build, no prior version.
+**Build status:** Iteration — previous version was v1.0 (live since 16 December 2026); this build adds a return-trip tick box (issue #2) and a per-flight train comparison (issue #4). Tier, access model, repo and Netlify site are unchanged.
 
 ---
 
@@ -117,7 +117,7 @@ Arms are capabilities added to the tool. They do not change the tier.
 | Detail | Answer |
 |--------|--------|
 | Format | CSV |
-| What is exported | One row per trip, in the order shown on screen, with the columns: `date` (YYYY-MM-DD), `from`, `to`, `mode` (the label from the factors file), `distance_km`, `factor_kg_co2e_per_km` (the exact factor used, all 5 decimals), `kg_co2e` (rounded to 2 decimals). After the trip rows: one `Total` row with the total kg CO2e (2 decimals) in the `kg_co2e` column, then one line naming the source: "Emission factors: UK Government GHG Conversion Factors for Company Reporting, 2026". File name: `business-travel-co2-YYYY-MM-DD.csv` (today's date). Comma-separated, UTF-8, text fields quoted so that commas in place names do not break columns. Generated in the browser; nothing is sent anywhere. The button is disabled while the list is empty. |
+| What is exported | One row per trip, in the order shown on screen, with the columns: `date` (YYYY-MM-DD), `from`, `to`, `mode` (the label from the factors file), `distance_km` (the one-way distance as typed), `return` (`yes` or `no`), `factor_kg_co2e_per_km` (the exact factor used, all 5 decimals), `kg_co2e` (rounded to 2 decimals; doubled for a return trip). The train comparison is NOT exported: the CSV is the reported footprint only. After the trip rows: one `Total` row with the total kg CO2e (2 decimals) in the `kg_co2e` column, then one line naming the source: "Emission factors: UK Government GHG Conversion Factors for Company Reporting, 2026". File name: `business-travel-co2-YYYY-MM-DD.csv` (today's date). Comma-separated, UTF-8, text fields quoted so that commas in place names do not break columns. Generated in the browser; nothing is sent anywhere. The button is disabled while the list is empty. |
 | PDF design intent | Not applicable (CSV only). |
 
 ---
@@ -184,8 +184,10 @@ Not applicable (D2). For the record, the data the page holds while open:
 | from | From (place) | Free text | User | Yes |
 | to | To (place) | Free text | User | Yes |
 | mode | Travel mode, one of the five in Section 9 | Choice | User | Yes |
-| distance_km | Distance in km | Number, greater than 0, decimals allowed | User | Yes |
+| distance_km | Distance in km, one way | Number, greater than 0, decimals allowed | User | Yes |
+| return | Return trip (there and back) | Tick box, unticked by default | User | No (unticked = one way) |
 | kg_co2e | kg CO2e of the trip | Number | Calculated | Automatic |
+| train_kg_co2e, saving_kg_co2e | The same trip by train, and the saving (flights only, shown on screen, not exported) | Number | Calculated | Automatic |
 
 ---
 
@@ -212,16 +214,17 @@ One view.
 - **Purpose:** Add business trips and see their CO2e and the total.
 - **What is visible:**
   - Heading: "Business Travel CO2 Calculator" and one line saying what it does.
-  - Add-trip form: Date (date picker), From (text), To (text), Mode (dropdown with the five modes, labels from the factors file), Distance in km (number), and an "Add trip" button.
-  - Trip list (a table): date, from → to, mode, distance in km, kg CO2e (2 decimals), and per row an Edit and a Remove button. Empty state: "No trips yet. Add your first trip above."
+  - Add-trip form: Date (date picker), From (text), To (text), Mode (dropdown with the five modes, labels from the factors file), Distance in km (number, one way), a "Return trip" tick box (unticked by default), and an "Add trip" button.
+  - Trip list (a table): date, from → to, mode, distance in km (one way), a "Return" marker on return trips, kg CO2e (2 decimals), and per row an Edit and a Remove button. On every domestic or short-haul flight row, one extra line: "By train: [x] kg CO2e, saves [y] kg". No comparison on car or train rows, and no summary line for all flights. Empty state: "No trips yet. Add your first trip above."
   - Total: "Total: [x] kg CO2e" across all trips, visibly larger than the rows; shows 0.00 when the list is empty.
   - "Download CSV" button, disabled while the list is empty.
   - Source line under the results: "Emission factors: UK Government GHG Conversion Factors for Company Reporting, 2026", read from the factors file.
   - A short note: "Car factors are per vehicle km and assume you travel alone. Flight factors include radiative forcing." Also read from or kept next to the factors file.
   - A reminder: "Nothing is saved. Download the CSV before you close this tab."
+  - A note on the train comparison: "The train comparison uses the same distance as the flight, so it is an estimate." Shown with the other notes.
 - **User actions:**
-  - Add a trip: all five fields are required and the distance must be greater than 0. If a field is missing or invalid, the trip is not added and the field shows a short message. After adding, the form clears (the date may stay for the next trip).
-  - Edit a trip: the row's fields become editable in place (or the trip loads back into the form; Claude Code proposes one in its plan), with Save and Cancel. The same validation as adding applies. Save recalculates the row and the total.
+  - Add a trip: all five fields are required and the distance must be greater than 0; the Return trip tick box is optional. If a field is missing or invalid, the trip is not added and the field shows a short message. After adding, the form clears (the date may stay for the next trip).
+  - Edit a trip: the row's fields become editable in place (or the trip loads back into the form; Claude Code proposes one in its plan), with Save and Cancel; the Return trip tick box is editable too. The same validation as adding applies. Save recalculates the row, its train comparison and the total.
   - Remove a trip: removes the row immediately, no confirmation step; the total updates.
   - Download CSV: downloads the file described in Section 3.
 - **What happens next:** Everything stays on the page. Reloading or closing the tab clears the list.
@@ -238,9 +241,11 @@ The page works on a phone as well as a desktop.
 
 **Formula or rules:**
 
-kg CO2e of a trip = distance_km × factor for its mode.
+kg CO2e of a trip = distance_km × factor for its mode × 2 if it is a return trip (× 1 if not).
 
 Total = sum of the unrounded kg CO2e of every trip, then rounded to 2 decimals for display.
+
+Train comparison (domestic and short-haul flights only, on screen only): train kg CO2e = distance_km × the train factor × 2 if return; saving = the flight's kg CO2e − train kg CO2e. Both from unrounded values, then rounded to 2 decimals. The train factor is read from the factors file like every other factor; which modes are flights is marked in the factors file too.
 
 Factors, as supplied by the builder from the UK Government GHG Conversion Factors 2026:
 
@@ -252,7 +257,7 @@ Factors, as supplied by the builder from the UK Government GHG Conversion Factor
 | Domestic flight (average passenger, with radiative forcing) | 0.22928 | per passenger km |
 | Short-haul flight (average passenger, with radiative forcing) | 0.12786 | per passenger km |
 
-**The factors live in one place:** a single factors file holding, for each mode, its id, its label, its factor and its unit basis, plus the source name ("UK Government GHG Conversion Factors for Company Reporting") and the year (2026). The dropdown, the calculation, the source line and the CSV all read from this file. No factor value or source text appears anywhere else in the code. Changing a factor, or moving to next year's set, is a change to this one file only.
+**The factors live in one place:** a single factors file holding, for each mode, its id, its label, its factor and its unit basis, plus the source name ("UK Government GHG Conversion Factors for Company Reporting") and the year (2026). The dropdown, the calculation, the train comparison, the source line and the CSV all read from this file. No factor value or source text appears anywhere else in the code. Changing a factor, or moving to next year's set, is a change to this one file only.
 
 **Output:** A number in kg CO2e per trip and for the total, shown with 2 decimals and a dot as the decimal separator.
 
@@ -261,6 +266,8 @@ Factors, as supplied by the builder from the UK Government GHG Conversion Factor
 - Very large distances (for example 20,000 km) are allowed; the page does not cap them.
 - A date in the future is allowed (a planned trip).
 - Removing the last trip shows the empty state and a total of 0.00.
+- Ticking or unticking Return in an edit and saving recalculates the row, its train comparison and the total.
+- The train comparison uses the flight distance as typed; real rail routes are usually longer, so the page says it is an estimate.
 
 ---
 
@@ -306,9 +313,11 @@ Claude Code will not build anything listed here.
 | Trips that are still there after closing the tab, and a year-long record of all trips | Planned as v2, with the database. |
 | A login for the builder only | Planned as v2; required by the database (v2 is Tier 3: a login plus rules on who sees what). |
 | Editing the factors without a code change (a factor table) | Planned as v2. In v1 a factor change is a change to the one factors file, through a pull request. |
-| A return-trip toggle that doubles the distance | Not needed: the way back is added as its own trip. |
 | Automatic distance lookup from "from" and "to" | Not needed to validate the tool; the builder types the km. |
-| More travel modes (long-haul flights, bus, taxi, hotel nights, other) | Only the five modes in Section 9 in v1. |
+| More travel modes (long-haul flights, bus, taxi, hotel nights, other) | Only the five modes in Section 9. |
+| Automatic distance lookup through Google (issue #3) | Needs an API key, a server function and sending trip places to Google; a later change of its own. |
+| A summary line "if all flights were by train" | Builder chose per-flight comparison only (v1.1). |
+| Train comparison in the CSV | Builder chose to keep the CSV as the reported footprint only (v1.1). |
 
 ---
 
@@ -332,6 +341,13 @@ The Project Governor writes this section out as `docs/checks.md`. Claude Code ru
 | D10 | Download CSV with the five trips D1 to D5 | The file is named `business-travel-co2-[today].csv`; it has a header row, five trip rows with the factor used and kg CO2e, a Total row of 294.10 and the source line; a place name containing a comma stays in one column | Claude Code, verifier |
 | D11 | Search the code for each of the five factor values and for "2026" | Each factor value and the source year appear only in the factors file | Claude Code, verifier |
 | D12 | Compare the five factors in the factors file with the published UK Government GHG Conversion Factors 2026 tables | All five match the published values for the named categories | builder |
+| D14 | Trip: Car, petrol, 100 km, Return ticked | 32.30 kg CO2e; the row is marked Return and shows 100 km | Claude Code, verifier |
+| D15 | Trips D1 to D5 with D1 ticked as Return | Total shows 310.25 kg CO2e | Claude Code, verifier |
+| D16 | Trip: Domestic flight, 500 km | The row shows "By train: 15.46 kg CO2e, saves 99.18 kg" | Claude Code, verifier |
+| D17 | Trip: Short-haul flight, 1,200 km, Return ticked | 306.86 kg CO2e; "By train: 74.21 kg CO2e, saves 232.66 kg" | Claude Code, verifier |
+| D18 | Trips Car petrol, Car electric and Train in the list | No train comparison line on any of them | Claude Code, verifier |
+| D19 | Edit the D16 trip: tick Return and save | The row shows 229.28 and "By train: 30.92 kg CO2e, saves 198.36 kg"; the total updates by the same amount | Claude Code, verifier |
+| D20 | Download CSV with trips D1 to D5, D1 ticked as Return | Header has `return` after `distance_km`; the D1 row has distance_km 100 (one way, as typed), return yes, kg_co2e 32.30; other rows return no; Total row 310.25; no train columns | Claude Code, verifier |
 
 **Screen checks**
 
@@ -341,6 +357,7 @@ The Project Governor writes this section out as `docs/checks.md`. Claude Code ru
 | S2 | Calculator, with trips | Each row shows date, from → to, mode, km, kg CO2e, Edit and Remove; the total is the most prominent number | builder |
 | S3 | Calculator, on a phone | The form, the list and the total are usable without sideways scrolling | builder |
 | S4 | Look | SustainOS colours, fonts and tone from the brand skill | builder |
+| S5 | Calculator, return and flights | The form shows the Return trip tick box; a return trip is visibly marked; each flight row shows its train comparison line; the "same distance, an estimate" note is on the page; still usable on a phone | builder |
 
 **Refusal checks**
 
@@ -394,6 +411,7 @@ Bump the version whenever the spec changes (the change lane). v1.x for an additi
 | Version | Date | What changed in the tool |
 |---------|------|--------------------------|
 | v1.0 | 16 December 2026 | Initial build |
+| v1.1 | 16 December 2026 | Return-trip tick box (doubles distance and kg CO2e; `return` column in the CSV) and a per-flight train comparison on screen (issues #2 and #4) |
 
 ---
 

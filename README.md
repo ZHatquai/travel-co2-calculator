@@ -1,7 +1,8 @@
 # Business Travel CO2 Calculator
 
 A one-page calculator for business trips. You add a trip (date, from, to, travel mode,
-distance in km) and the page shows its kg CO2e and the total of all trips, using the
+distance in km, one way or return) and the page shows its kg CO2e, for a flight what
+the same trip would emit by train, and the total of all trips, using the
 UK Government GHG Conversion Factors 2026. Built for one person, Zyad Hatquai, to get a
 source-backed figure in seconds instead of spreadsheet maths.
 
@@ -10,7 +11,7 @@ source-backed figure in seconds instead of spreadsheet maths.
 Repository: `travel-co2-calculator`.
 
 **Where it stands** (same values as the top of PROGRESS.md)
-- Version: spec v1.0 · Stage: business logic, built, not live yet · Live at: https://travel-co2-calculator.netlify.app/
+- Version: spec v1.1 (v1.0 live; v1.1 being built) · Stage: business logic · Live at: https://travel-co2-calculator.netlify.app/
 - Owner and backup owner, and every service the tool uses: `OWNER-CARD.md`
 - Built with the SustainOS AI Lab system: an AI coding assistant (Claude Code) builds
   from a written spec and a fixed set of rules; a person approves every plan and every
@@ -29,7 +30,7 @@ Repository: `travel-co2-calculator`.
 |------|-----------|------------|--------------|
 | `README.md` | This map, for the people who work on the tool (a developer, IT) | Project Governor, kept current by Claude Code | A file, screen or stage changes |
 | `OWNER-CARD.md` | One page for the owner and management: who owns the tool, every service it uses with its name and link | Project Governor, kept current by Claude Code | An owner, a service, a plan or the way it is used changes |
-| `docs/intent.md` | Why the tool exists, in the words of the person who asked for it | The builder, with the Tool Architect | A new note per change; old ones are kept |
+| `docs/intent.md`, `docs/intent-2026-12-16.md` | Why the tool exists, and each change (return trip, train comparison), in the words of the person who asked for it | The builder, with the Tool Architect | A new note per change; old ones are kept |
 | `docs/product-spec.md` | What to build: the screen, the fields, the calculation, the CSV, what is out of scope | Tool Architect (an interview skill) | The tool's scope changes (version goes up) |
 | `CLAUDE.md` | The rules the AI assistant follows in every session. Read it to see what it may and may not do | Project Governor | The stack or a rule changes |
 | `PROGRESS.md` | The live state: what is built, what is left, decisions, known issues, the plan for the current session | Claude Code, at every save point | Every session |

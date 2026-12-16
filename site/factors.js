@@ -7,6 +7,10 @@ window.EMISSION_FACTORS = {
   note:
     "Car factors are per vehicle km and assume you travel alone. " +
     "Flight factors include radiative forcing.",
+  // Flights (flight: true) show what the same trip would emit with this mode.
+  comparisonModeId: "train",
+  comparisonNote:
+    "The train comparison uses the same distance as the flight, so it is an estimate.",
   modes: [
     {
       id: "car-petrol",
@@ -31,12 +35,14 @@ window.EMISSION_FACTORS = {
       label: "Domestic flight (average passenger, with radiative forcing)",
       factor: 0.22928,
       unit: "per passenger km",
+      flight: true,
     },
     {
       id: "flight-short-haul",
       label: "Short-haul flight (average passenger, with radiative forcing)",
       factor: 0.12786,
       unit: "per passenger km",
+      flight: true,
     },
   ],
 };

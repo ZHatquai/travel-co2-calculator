@@ -14,8 +14,21 @@
     return null;
   }
 
+  function tripKm(trip) {
+    // distance is the one-way km as typed; a return trip counts it twice
+    return trip.distance * (trip.isReturn ? 2 : 1);
+  }
+
   function tripKg(trip) {
-    return trip.distance * modeById(trip.mode).factor;
+    return tripKm(trip) * modeById(trip.mode).factor;
+  }
+
+  // Flights only: the same trip with the comparison mode (train), and the saving.
+  function comparison(trip) {
+    if (!modeById(trip.mode).flight) return null;
+    var alt = modeById(F.comparisonModeId);
+    var altKg = tripKm(trip) * alt.factor;
+    return { kg: altKg, saving: tripKg(trip) - altKg };
   }
 
   function totalKg() {
@@ -53,6 +66,7 @@
       to: values.to.trim(),
       mode: values.mode,
       distance: Number(values.distance),
+      isReturn: !!values.isReturn,
     };
   }
 
@@ -95,6 +109,7 @@
       to: document.getElementById("f-to").value,
       mode: document.getElementById("f-mode").value,
       distance: document.getElementById("f-distance").value,
+      isReturn: document.getElementById("f-return").checked,
     };
   }
 
@@ -120,6 +135,7 @@
     document.getElementById("f-to").value = "";
     document.getElementById("f-mode").value = "";
     document.getElementById("f-distance").value = "";
+    document.getElementById("f-return").checked = false;
     document.getElementById("f-from").focus();
     render();
   });
@@ -131,8 +147,22 @@
     var tr = el("tr");
     tr.appendChild(el("td", { "data-label": "Date" }, trip.date));
     tr.appendChild(el("td", { "data-label": "From → To" }, trip.from + " → " + trip.to));
-    tr.appendChild(el("td", { "data-label": "Mode" }, modeById(trip.mode).label));
-    tr.appendChild(el("td", { "data-label": "km", className: "num" }, String(trip.distance)));
+    var modeCell = el("td", { "data-label": "Mode" }, modeById(trip.mode).label);
+    var cmp = comparison(trip);
+    if (cmp) {
+      var line = el("div", { className: "compare" });
+      line.appendChild(document.createTextNode("By train: "));
+      line.appendChild(el("strong", null, fmt2(cmp.kg) + " kg CO2e"));
+      line.appendChild(document.createTextNode(", saves " + fmt2(cmp.saving) + " kg"));
+      modeCell.appendChild(line);
+    }
+    tr.appendChild(modeCell);
+    var kmCell = el("td", { "data-label": "km", className: "num" }, String(trip.distance));
+    if (trip.isReturn) {
+      kmCell.appendChild(el("br"));
+      kmCell.appendChild(el("span", { className: "tag" }, "Return"));
+    }
+    tr.appendChild(kmCell);
     tr.appendChild(el("td", { "data-label": "kg CO2e", className: "num kg" }, fmt2(tripKg(trip))));
     var actions = el("td", { className: "actions" });
     var edit = el("button", { type: "button", className: "btn btn-small" }, "Edit");
@@ -161,7 +191,12 @@
       to: el("input", { type: "text", "aria-label": "To" }),
       mode: modeSelect(trip.mode),
       distance: el("input", { type: "number", min: "0", step: "any", "aria-label": "Distance in km" }),
+      isReturn: el("input", { type: "checkbox" }),
     };
+    inputs.isReturn.checked = !!trip.isReturn;
+    var returnLabel = el("label", { className: "check" });
+    returnLabel.appendChild(inputs.isReturn);
+    returnLabel.appendChild(el("span", null, "Return trip"));
     inputs.mode.setAttribute("aria-label", "Mode");
     inputs.date.value = trip.date;
     inputs.from.value = trip.from;
@@ -182,7 +217,7 @@
     tr.appendChild(cell("Date", [inputs.date, errs.date]));
     tr.appendChild(cell("From → To", [inputs.from, errs.from, inputs.to, errs.to], "fromto"));
     tr.appendChild(cell("Mode", [inputs.mode, errs.mode]));
-    tr.appendChild(cell("km", [inputs.distance, errs.distance], "num"));
+    tr.appendChild(cell("km", [inputs.distance, errs.distance, returnLabel], "num"));
     tr.appendChild(el("td", { "data-label": "kg CO2e", className: "num kg" }, fmt2(tripKg(trip))));
 
     var actions = el("td", { className: "actions" });
@@ -194,6 +229,7 @@
         to: inputs.to.value,
         mode: inputs.mode.value,
         distance: inputs.distance.value,
+        isReturn: inputs.isReturn.checked,
       };
       var errors = validate(values);
       Object.keys(errs).forEach(function (f) {
@@ -235,7 +271,7 @@
   }
 
   function buildCsv() {
-    var lines = ["date,from,to,mode,distance_km,factor_kg_co2e_per_km,kg_co2e"];
+    var lines = ["date,from,to,mode,distance_km,return,factor_kg_co2e_per_km,kg_co2e"];
     trips.forEach(function (t) {
       var m = modeById(t.mode);
       lines.push([
@@ -244,11 +280,12 @@
         q(t.to),
         q(m.label),
         String(t.distance),
+        t.isReturn ? "yes" : "no",
         m.factor.toFixed(5),
         fmt2(tripKg(t)),
       ].join(","));
     });
-    lines.push(["Total", "", "", "", "", "", fmt2(totalKg())].join(","));
+    lines.push(["Total", "", "", "", "", "", "", fmt2(totalKg())].join(","));
     lines.push(q(sourceLine()));
     return "﻿" + lines.join("\r\n") + "\r\n";
   }
@@ -274,6 +311,7 @@
   // ---------- static text from the factors file ----------
   document.getElementById("source-line").textContent = sourceLine();
   document.getElementById("factor-note").textContent = F.note;
+  document.getElementById("comparison-note").textContent = F.comparisonNote;
 
   render();
 })();
