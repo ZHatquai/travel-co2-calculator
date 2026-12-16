@@ -13,7 +13,7 @@
   <main class="page">
     <header class="intro">
       <h1>Business Travel CO2 Calculator</h1>
-      <p>Add your business trips and see the kg CO2e of each trip and the total.</p>
+      <p>Add your business trips and see the kg CO2e of each trip and the total. For flights, see what the same trip would emit by train.</p>
     </header>
 
     <section class="card" aria-labelledby="add-heading">
@@ -43,6 +43,12 @@
           <label for="f-distance">Distance in km</label>
           <input id="f-distance" name="distance" type="number" min="0" step="any" inputmode="decimal">
           <span class="error" id="e-distance"></span>
+        </div>
+        <div class="field field-check">
+          <label class="check" for="f-return">
+            <input id="f-return" name="return" type="checkbox">
+            <span>Return trip</span>
+          </label>
         </div>
         <div class="field field-action">
           <button type="submit" class="btn btn-primary">Add trip</button>
@@ -76,6 +82,7 @@
     <footer class="notes">
       <p id="source-line"></p>
       <p id="factor-note"></p>
+      <p id="comparison-note"></p>
       <p class="reminder">Nothing is saved. Download the CSV before you close this tab.</p>
     </footer>
   </main>
