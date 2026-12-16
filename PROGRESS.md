@@ -58,6 +58,9 @@ GETs for the Poppins font from Google. Verdict: ready for the builder's checks.
 2026-12-16 builder (Deploy Preview): D12, S1, S2, S3, S4 PASS ("all pass").
 2026-12-16 Claude Code, v1.1 (headless Chromium): D1–D11, D13–D20, S1, S5 PASS; phone
 390 px no sideways scroll; no storage; no script errors; only requests are Poppins.
+2026-12-16 verifier, v1.1 (fresh context, headless Chromium): D1–D11, D13–D20, S1 PASS;
+S5 seen as expected (builder's row); no key values; no storage; no fetch/XHR; only
+Poppins GETs. Verdict: ready for the builder's checks (S1–S5).
 [Rule: the verifier's report per phase and per branch, with the date: one
 line per row, PASS or FAIL, and the builder's rows as performed. Kept, never cleared;
 the handover package copies it. A FAIL is fixed in the tool and re-run, never edited
