@@ -44,9 +44,6 @@ phones and date wrapping on desktop.
 ## Remaining work
 - [ ] Checks pass for this stage — Claude Code and verifier rows done; the builder's
       rows D12, S1–S4 are left, on the Deploy Preview
-- [ ] Push the branch and confirm it reached GitHub; open the pull request as a
-      draft (or give the builder the prefilled compare link) and give the builder
-      its link
 - [ ] Builder checks: on request, the builder rows of docs/checks.md as a numbered
       list of actions; record the results; fix failures in this session
 - [ ] When the builder's rows pass: Claude Code marks the pull request ready for
@@ -70,6 +67,7 @@ the handover package copies it. A FAIL is fixed in the tool and re-run, never ed
 away.]
 
 ## Build decisions
+- Draft pull request opened: https://github.com/ZHatquai/travel-co2-calculator/pull/1
 - Netlify site travel-co2-calculator connected by the builder, 2026-12-16.
 - GitHub settings: on (builder, 2026-12-16) — Automatically delete head branches.
 - Edit happens in place in the row (Save / Cancel), not in the add form.
