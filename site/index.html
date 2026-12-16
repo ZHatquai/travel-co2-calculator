@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Travel CO2 Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <h1>Business Travel CO2 Calculator</h1>
+      <p>Add your business trips and see the kg CO2e of each trip and the total.</p>
+    </header>
+
+    <section class="card" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add a trip</h2>
+      <form id="trip-form" class="trip-form" novalidate>
+        <div class="field">
+          <label for="f-date">Date</label>
+          <input id="f-date" name="date" type="date">
+          <span class="error" id="e-date"></span>
+        </div>
+        <div class="field">
+          <label for="f-from">From</label>
+          <input id="f-from" name="from" type="text" autocomplete="off">
+          <span class="error" id="e-from"></span>
+        </div>
+        <div class="field">
+          <label for="f-to">To</label>
+          <input id="f-to" name="to" type="text" autocomplete="off">
+          <span class="error" id="e-to"></span>
+        </div>
+        <div class="field">
+          <label for="f-mode">Mode</label>
+          <select id="f-mode" name="mode"></select>
+          <span class="error" id="e-mode"></span>
+        </div>
+        <div class="field">
+          <label for="f-distance">Distance in km</label>
+          <input id="f-distance" name="distance" type="number" min="0" step="any" inputmode="decimal">
+          <span class="error" id="e-distance"></span>
+        </div>
+        <div class="field field-action">
+          <button type="submit" class="btn btn-primary">Add trip</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="trips-heading">
+      <h2 id="trips-heading">Your trips</h2>
+      <p id="empty" class="empty">No trips yet. Add your first trip above.</p>
+      <table id="trips" class="trips" hidden>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>From → To</th>
+            <th>Mode</th>
+            <th class="num">km</th>
+            <th class="num">kg CO2e</th>
+            <th><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="trip-rows"></tbody>
+      </table>
+
+      <div class="total-bar">
+        <p class="total">Total: <strong id="total">0.00</strong> kg CO2e</p>
+        <button type="button" id="download" class="btn btn-secondary" disabled>Download CSV</button>
+      </div>
+    </section>
+
+    <footer class="notes">
+      <p id="source-line"></p>
+      <p id="factor-note"></p>
+      <p class="reminder">Nothing is saved. Download the CSV before you close this tab.</p>
+    </footer>
+  </main>
+  <div class="signature">SustainOS</div>
+
+  <script src="factors.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

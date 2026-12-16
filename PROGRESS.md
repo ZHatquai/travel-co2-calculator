@@ -27,24 +27,22 @@ what order, which rows of docs/checks.md prove it). Replaced each session. A cha
 whose spec version has not moved is not planned here; it goes to the Tool Architect.]
 
 ## Current state
-Nothing built yet. Documents in docs/ (intent.md, product-spec.md, checks.md);
+Calculator page built in site/ (factors.js, index.html, styles.css, app.js): add,
+edit, remove, total, CSV download, source line and notes, SustainOS light look;
+works on a phone. Not yet deployed. Documents in docs/ (intent.md, product-spec.md, checks.md);
 netlify.toml publishes site/. Root: CLAUDE.md, PROGRESS.md, README.md,
 OWNER-CARD.md, .claude/settings.json.
 [Rule: this section describes what exists and works right now — never what is
 planned. Completed checklist items get absorbed here in compressed form.]
 
 ## Last session
-None — the first build session has not happened yet.
+Session 1: First Session Setup; built the calculator page and CSV export; ran
+D1–D11, D13 and S1 in a headless browser (all pass); fixed the signature overlap on
+phones and date wrapping on desktop.
 [Rule: 3–5 lines maximum. Replace each session — what was built, changed, or fixed.]
 
 ## Remaining work
-- [ ] Session 1, before any build work: the builder ticks Automatically delete head
-      branches in the repo's Settings → General and says done
-- [ ] Build Calculator (the only page) — the factors file, the add-trip form, the
-      trip list with edit and remove, the total, the source line and notes — then
-      run its rows in docs/checks.md and the verifier
-- [ ] Wire CSV export: Download CSV builds the file in the browser with every trip,
-      the factor used, the total and the source line — then run its rows
+- [ ] Verifier run on the calculator and CSV (Claude Code's rows pass)
 - [ ] Checks pass for this stage — every row in docs/checks.md for the stage shows a
       pass dated today; the verifier's report pasted under Check results
 - [ ] First build only, before the pull request: the builder connects the repo to a
@@ -64,12 +62,19 @@ None — the first build session has not happened yet.
 list only shrinks.]
 
 ## Check results
-None yet. [Rule: the verifier's report per phase and per branch, with the date: one
+2026-12-16 Claude Code (headless Chromium): D1–D11, D13, S1 PASS; phone width
+390 px has no sideways scroll; no storage used; no script errors.
+[Rule: the verifier's report per phase and per branch, with the date: one
 line per row, PASS or FAIL, and the builder's rows as performed. Kept, never cleared;
 the handover package copies it. A FAIL is fixed in the tool and re-run, never edited
 away.]
 
 ## Build decisions
+- GitHub settings: on (builder, 2026-12-16) — Automatically delete head branches.
+- Edit happens in place in the row (Save / Cancel), not in the add form.
+- Scripts are classic (window.EMISSION_FACTORS), not ES modules, so the page also
+  works when opened straight from disk. Poppins loads from Google Fonts; the CSV
+  starts with a UTF-8 byte-order mark so Excel reads it correctly.
 - The page lives in site/ and netlify.toml publishes only that folder, so the
   documents at the repo root are not served (Project Governor, pre-build).
 [Rule: one line per decision made during the build that is not in the spec — prompt
