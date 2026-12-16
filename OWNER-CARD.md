@@ -2,7 +2,7 @@
 
 A one-page calculator that gives Zyad Hatquai the kg CO2e of his business trips and their total, using the UK Government GHG Conversion Factors 2026.
 
-**Live at:** not live yet · **Last checked:** 2026-12-16 · spec v1.0
+**Live at:** https://travel-co2-calculator.netlify.app/ · **Last checked:** 2026-12-16 · spec v1.0
 
 ## Who owns it
 
@@ -20,7 +20,7 @@ holds real data, it connects to a company system, or the owner changes.
 | Part | Service | Name | Link | Account held by | Plan |
 |---|---|---|---|---|---|
 | Code | GitHub | `ZHatquai/travel-co2-calculator` | https://github.com/ZHatquai/travel-co2-calculator | Zyad Hatquai | Free |
-| Deployment | Netlify | not created yet | not created yet | Zyad Hatquai | Free |
+| Deployment | Netlify | `travel-co2-calculator` | https://app.netlify.com/sites/travel-co2-calculator | Zyad Hatquai | Free |
 
 ## Keys
 

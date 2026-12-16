@@ -6,7 +6,7 @@
 
 **Session:** 1
 **Last updated:** 2026-12-16 — by Claude Code, session 1
-**Live URL:** none yet [Rule: fill in after the first successful deploy]
+**Live URL:** https://travel-co2-calculator.netlify.app/ [Rule: fill in after the first successful deploy]
 **First deploy:** not yet [Rule: the date the first pull request was merged with all
 builder checks passing; a record only]
 **Stage:** business logic (Tier 1: no database in this version) [Rule: advance it when
@@ -44,9 +44,6 @@ phones and date wrapping on desktop.
 ## Remaining work
 - [ ] Checks pass for this stage — Claude Code and verifier rows done; the builder's
       rows D12, S1–S4 are left, on the Deploy Preview
-- [ ] First build only, before the pull request: the builder connects the repo to a
-      Netlify site (Add new project → Import an existing project → GitHub → this
-      repo; Branch to deploy: main) and sends the site address
 - [ ] Push the branch and confirm it reached GitHub; open the pull request as a
       draft (or give the builder the prefilled compare link) and give the builder
       its link
@@ -73,6 +70,7 @@ the handover package copies it. A FAIL is fixed in the tool and re-run, never ed
 away.]
 
 ## Build decisions
+- Netlify site travel-co2-calculator connected by the builder, 2026-12-16.
 - GitHub settings: on (builder, 2026-12-16) — Automatically delete head branches.
 - Edit happens in place in the row (Save / Cancel), not in the add form.
 - Scripts are classic (window.EMISSION_FACTORS), not ES modules, so the page also
