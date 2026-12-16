@@ -42,9 +42,8 @@ phones and date wrapping on desktop.
 [Rule: 3–5 lines maximum. Replace each session — what was built, changed, or fixed.]
 
 ## Remaining work
-- [ ] Verifier run on the calculator and CSV (Claude Code's rows pass)
-- [ ] Checks pass for this stage — every row in docs/checks.md for the stage shows a
-      pass dated today; the verifier's report pasted under Check results
+- [ ] Checks pass for this stage — Claude Code and verifier rows done; the builder's
+      rows D12, S1–S4 are left, on the Deploy Preview
 - [ ] First build only, before the pull request: the builder connects the repo to a
       Netlify site (Add new project → Import an existing project → GitHub → this
       repo; Branch to deploy: main) and sends the site address
@@ -64,6 +63,10 @@ list only shrinks.]
 ## Check results
 2026-12-16 Claude Code (headless Chromium): D1–D11, D13, S1 PASS; phone width
 390 px has no sideways scroll; no storage used; no script errors.
+2026-12-16 verifier (fresh context, headless Chromium): D1–D11, D13, S1 PASS; no key
+values in the repo; no browser storage, no fetch/XHR; the only outside requests are
+GETs for the Poppins font from Google. Builder rows open: D12, S1–S4. Verdict: ready
+for the builder's checks.
 [Rule: the verifier's report per phase and per branch, with the date: one
 line per row, PASS or FAIL, and the builder's rows as performed. Kept, never cleared;
 the handover package copies it. A FAIL is fixed in the tool and re-run, never edited
@@ -84,6 +87,8 @@ these to stay consistent.]
 ## Known issues
 - The five factor values are as supplied by the builder; check D12 (builder) compares
   them with the published 2026 tables.
+- The Poppins font loads from Google Fonts, so each visitor's browser contacts Google
+  (no trip data is sent). Self-hosting the font would remove that if it matters.
 - Owner and backup owner are the same person (Zyad Hatquai), as the builder chose.
 [Rule: bugs, edge cases, and deferred fixes. One line each. Remove when resolved.]
 
