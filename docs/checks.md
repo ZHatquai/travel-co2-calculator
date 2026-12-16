@@ -1,6 +1,6 @@
 # Checks — Business Travel CO2 Calculator
 
-Written against product-spec.md v1.0 · 2026-12-16 · by Project Governor
+Written against product-spec.md v1.1 · 2026-12-16 · by Project Governor
 
 > What "done" means for this tool. Claude Code runs the rows it can perform at the
 > end of every phase and writes the result and date in the last column; the verifier
@@ -29,6 +29,13 @@ advance.
 | D11 | Search the code for each of the five factor values and for "2026" | Each factor value and the source year appear only in the factors file | Claude Code, verifier | PASS 2026-12-16 (Claude Code) · PASS 2026-12-16 (verifier) |
 | D12 | Compare the five factors in the factors file with the published UK Government GHG Conversion Factors 2026 tables | All five match the published values for the named categories | builder | PASS 2026-12-16 (builder, Deploy Preview) |
 | D13 | netlify.toml | Matches the stack: HTML/CSS/JS, no build command, publishes the folder holding the page (site/) | Claude Code | PASS 2026-12-16 (Claude Code) · PASS 2026-12-16 (verifier) |
+| D14 | Trip: Car, petrol, 100 km, Return ticked | 32.30 kg CO2e; the row is marked Return and shows 100 km | Claude Code, verifier | |
+| D15 | Trips D1 to D5 with D1 ticked as Return | Total shows 310.25 kg CO2e | Claude Code, verifier | |
+| D16 | Trip: Domestic flight, 500 km | The row shows "By train: 15.46 kg CO2e, saves 99.18 kg" | Claude Code, verifier | |
+| D17 | Trip: Short-haul flight, 1,200 km, Return ticked | 306.86 kg CO2e; "By train: 74.21 kg CO2e, saves 232.66 kg" | Claude Code, verifier | |
+| D18 | Trips Car petrol, Car electric and Train in the list | No train comparison line on any of them | Claude Code, verifier | |
+| D19 | Edit the D16 trip: tick Return and save | The row shows 229.28 and "By train: 30.92 kg CO2e, saves 198.36 kg"; the total updates by the same amount | Claude Code, verifier | |
+| D20 | Download CSV with trips D1 to D5, D1 ticked as Return | Header has `return` after `distance_km`; the D1 row has distance_km 100 (one way, as typed), return yes, kg_co2e 32.30; other rows return no; Total row 310.25; no train columns | Claude Code, verifier | |
 
 ## Screen checks
 What must be visible and what must happen.
@@ -39,6 +46,7 @@ What must be visible and what must happen.
 | S2 | Calculator, with trips | Each row shows date, from → to, mode, km, kg CO2e, Edit and Remove; the total is the most prominent number | builder | PASS 2026-12-16 (builder, Deploy Preview) |
 | S3 | Calculator, on a phone | The form, the list and the total are usable without sideways scrolling | builder | PASS 2026-12-16 (builder, Deploy Preview) |
 | S4 | Look | SustainOS colours, fonts and tone from the brand skill | builder | PASS 2026-12-16 (builder, Deploy Preview) |
+| S5 | Calculator, return and flights | The form shows the Return trip tick box; a return trip is visibly marked; each flight row shows its train comparison line; the "same distance, an estimate" note is on the page; still usable on a phone | builder | |
 
 ## Refusal checks
 Not applicable: no database, no login.

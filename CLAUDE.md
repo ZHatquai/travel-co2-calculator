@@ -5,10 +5,10 @@ comes first because a cloud session can open in auto mode even when .claude/sett
 says plan.
 
 ## Identity
-A one-page calculator where Zyad Hatquai adds his business trips and sees the kg CO2e
-of each trip and the total; opened through a public Netlify link, no login.
+A one-page calculator where Zyad Hatquai adds his business trips (one way or return) and
+sees the kg CO2e of each trip, a train comparison for each flight, and the total; opened through a public Netlify link, no login.
 Tier: 1 — a public page, no database, no login; trips live only in the open tab (D2+A1)
-Spec version governed: v1.0 — the version of docs/product-spec.md these rules
+Spec version governed: v1.1 — the version of docs/product-spec.md these rules
 were derived from.
 Position: Standalone
 
@@ -31,8 +31,8 @@ At the start of every session:
    out; in a cloud session with its own new branch, merge the old branch into this
    one, continue here, open this branch's pull request as a draft that says it
    replaces the earlier one, then close the earlier pull request yourself with the
-   comment "Replaced by #[new number]" and tell the builder in one line. If today is
-   something else: one open pull request at a time; the builder finishes the
+   comment "Replaced by #[new number]" and tell the builder in one line. The builder
+   has nothing to tidy up. If today is something else: one open pull request at a time; the builder finishes the
    unfinished work first, or closes its pull request and deletes its branch, or
    today's idea goes on the Backlog. Only with no unfinished branch is main's
    PROGRESS.md the current state. You never delete a branch, and you close a pull
@@ -41,8 +41,10 @@ At the start of every session:
    cloud session, work on the branch the session is on (`claude/...`); on a local
    machine, create one named for the intent (for example `change/csv-columns`). The
    one exception is a new tool before its build: the Tool Architect and the Governor
-   push the documents to main while PROGRESS.md reads Session 0. Every session ends
-   with a pull request the builder merges.
+   push the documents to main while PROGRESS.md reads Session 0. If main still does
+   not exist on GitHub when you start, push the documents to main first (confirmed),
+   then continue on the branch. Every session ends with a pull request the builder
+   merges.
 3. Check docs/product-spec.md: if its version is newer than the "Spec version
    governed" line in this file, STOP. Tell the builder: "The spec has changed since
    this CLAUDE.md was written — re-run the Project Governor on the revised spec
@@ -285,23 +287,33 @@ work. Hard rules that hold even if the skill is not loaded:
   Signature "SustainOS" in a bottom corner.
 
 ## Business Rules
-- kg CO2e of a trip = distance_km × the factor of its mode.
+- kg CO2e of a trip = distance_km × the factor of its mode × 2 when Return trip is
+  ticked. distance_km is always the one-way distance the user typed.
 - The five factors, their labels and unit basis, the source name ("UK Government GHG
   Conversion Factors for Company Reporting") and the year (2026) live in one file,
-  site/factors.js, and nowhere else. The dropdown, the calculation, the source line,
-  the note and the CSV all read from it. Values: car petrol 0.16152, car electric
+  site/factors.js, and nowhere else. The dropdown, the calculation, the train
+  comparison, the source line, the notes and the CSV all read from it; factors.js also
+  marks which modes are flights. Values: car petrol 0.16152, car electric
   0.02686 (per vehicle km); train 0.03092, domestic flight 0.22928, short-haul
   flight 0.12786 (per passenger km). Labels exactly as in spec Section 9.
 - Shown with 2 decimals and a dot decimal separator. The total is the sum of the
   unrounded trip values, then rounded to 2 decimals.
+- Return trip: a tick box in the add form and in edit, unticked by default, optional;
+  a return trip is marked "Return" in the list.
+- Train comparison, flights only (domestic and short-haul), on screen only: "By train:
+  [x] kg CO2e, saves [y] kg", train = distance_km × train factor (× 2 if return),
+  saving = flight kg − train kg, both from unrounded values. Per flight row only; no
+  summary line. Note on the page: "The train comparison uses the same distance as the
+  flight, so it is an estimate."
 - All five fields are required; distance must be a number greater than 0. A missing
   or invalid field refuses the add (or the save) with a message on the field; the
   list and the total do not change. Future dates and very large distances are allowed.
 - Edit: Save and Cancel, same validation as add. Remove: immediate, no confirmation.
 - Empty list: "No trips yet. Add your first trip above.", Total 0.00, Download CSV
   disabled.
-- CSV: columns date (YYYY-MM-DD), from, to, mode, distance_km,
-  factor_kg_co2e_per_km (all 5 decimals), kg_co2e (2 decimals); one row per trip in
+- CSV: columns date (YYYY-MM-DD), from, to, mode, distance_km (one way), return
+  (yes/no), factor_kg_co2e_per_km (all 5 decimals), kg_co2e (2 decimals, doubled for
+  a return); no train figures; one row per trip in
   screen order, then a Total row, then the source line. UTF-8, comma-separated, text
   quoted. File name business-travel-co2-YYYY-MM-DD.csv (today). Built in the browser.
 - On the page: the source line, the note "Car factors are per vehicle km and assume
@@ -311,8 +323,8 @@ work. Hard rules that hold even if the skill is not loaded:
 Out of scope — do not build:
 - A database (factors and trips), saved trips, a year-long record, a factor table
 - A login of any kind
-- A return-trip toggle
-- Automatic distance lookup from "from" and "to"
+- Automatic distance lookup from "from" and "to" (including through Google)
+- A summary line "if all flights were by train"; train figures in the CSV
 - Any travel mode beyond the five
 
 ## Reference Docs
