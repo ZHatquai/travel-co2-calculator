@@ -4,54 +4,44 @@
 > anything. Update it at every save point. Replace content — do not append.
 > History lives in git.
 
-**Session:** 0 — build not started
-**Last updated:** 2026-12-16 — by Project Governor, pre-build
-**Live URL:** none yet [Rule: fill in after the first successful deploy]
-**First deploy:** not yet [Rule: the date the first pull request was merged with all
+**Session:** 1
+**Last updated:** 2026-12-16 — by Claude Code, session 1
+**Live URL:** https://travel-co2-calculator.netlify.app/ [Rule: fill in after the first successful deploy]
+**First deploy:** 2026-12-16 [Rule: the date the first pull request was merged with all
 builder checks passing; a record only]
 **Stage:** business logic (Tier 1: no database in this version) [Rule: advance it when
 that stage's items are absorbed into Current state. The stage is decided by what
 exists, never by a week or a version number.]
 
 ## Plan for this session
-None yet. [Rule: Claude Code opens in plan mode, states the lane (fix / change),
+Session 1, lane: fix (build v1.0 as specced). Approved by the builder 2026-12-16.
+1. First Session Setup: docs/ moves, netlify.toml (publish site/), GitHub setting.
+2. site/factors.js: the five modes, factors, unit basis, source name and year.
+3. Calculator page (index.html, styles.css, app.js): form with validation, list
+   with edit and remove, total, source line, notes, SustainOS light look.
+4. CSV export in the browser. 5. Run D1–D11, D13 and S1 where visible; verifier.
+6. Netlify connect, draft pull request, builder rows D12, S1–S4, ready, merge.
+[Rule: Claude Code opens in plan mode, states the lane (fix / change),
 proposes the plan, and writes the approved plan here (3–8 lines: what changes, in
 what order, which rows of docs/checks.md prove it). Replaced each session. A change
 whose spec version has not moved is not planned here; it goes to the Tool Architect.]
 
 ## Current state
-Nothing built. Repo contains CLAUDE.md, PROGRESS.md, README.md, OWNER-CARD.md,
-product-spec.md, intent.md, checks.md, .claude/settings.json.
+Calculator page built in site/ (factors.js, index.html, styles.css, app.js): add,
+edit, remove, total, CSV download, source line and notes, SustainOS light look;
+works on a phone. Not yet deployed. Documents in docs/ (intent.md, product-spec.md, checks.md);
+netlify.toml publishes site/. Root: CLAUDE.md, PROGRESS.md, README.md,
+OWNER-CARD.md, .claude/settings.json.
 [Rule: this section describes what exists and works right now — never what is
 planned. Completed checklist items get absorbed here in compressed form.]
 
 ## Last session
-None — the first build session has not happened yet.
+Session 1: First Session Setup; built the calculator page and CSV export; ran
+D1–D11, D13 and S1 in a headless browser (all pass); fixed the signature overlap on
+phones and date wrapping on desktop.
 [Rule: 3–5 lines maximum. Replace each session — what was built, changed, or fixed.]
 
 ## Remaining work
-- [ ] First Session Setup: create docs/, move the spec, the intent note and checks.md
-      into it and check each is there, write netlify.toml (publish site/), commit
-      (see CLAUDE.md Session Protocol)
-- [ ] Session 1, before any build work: the builder ticks Automatically delete head
-      branches in the repo's Settings → General and says done
-- [ ] Build Calculator (the only page) — the factors file, the add-trip form, the
-      trip list with edit and remove, the total, the source line and notes — then
-      run its rows in docs/checks.md and the verifier
-- [ ] Wire CSV export: Download CSV builds the file in the browser with every trip,
-      the factor used, the total and the source line — then run its rows
-- [ ] Checks pass for this stage — every row in docs/checks.md for the stage shows a
-      pass dated today; the verifier's report pasted under Check results
-- [ ] First build only, before the pull request: the builder connects the repo to a
-      Netlify site (Add new project → Import an existing project → GitHub → this
-      repo; Branch to deploy: main) and sends the site address
-- [ ] Push the branch and confirm it reached GitHub; open the pull request as a
-      draft (or give the builder the prefilled compare link) and give the builder
-      its link
-- [ ] Builder checks: on request, the builder rows of docs/checks.md as a numbered
-      list of actions; record the results; fix failures in this session
-- [ ] When the builder's rows pass: Claude Code marks the pull request ready for
-      review. Never before.
 - [ ] Builder: merge the pull request (GitHub deletes the branch for you) → main
       deploys. Claude Code never merges. Claude Code checks the live site (or the
       builder confirms it loads). This session is then done.
@@ -59,12 +49,25 @@ None — the first build session has not happened yet.
 list only shrinks.]
 
 ## Check results
-None yet. [Rule: the verifier's report per phase and per branch, with the date: one
+2026-12-16 Claude Code (headless Chromium): D1–D11, D13, S1 PASS; phone width
+390 px has no sideways scroll; no storage used; no script errors.
+2026-12-16 verifier (fresh context, headless Chromium): D1–D11, D13, S1 PASS; no key
+values in the repo; no browser storage, no fetch/XHR; the only outside requests are
+GETs for the Poppins font from Google. Verdict: ready for the builder's checks.
+2026-12-16 builder (Deploy Preview): D12, S1, S2, S3, S4 PASS ("all pass").
+[Rule: the verifier's report per phase and per branch, with the date: one
 line per row, PASS or FAIL, and the builder's rows as performed. Kept, never cleared;
 the handover package copies it. A FAIL is fixed in the tool and re-run, never edited
 away.]
 
 ## Build decisions
+- Draft pull request opened: https://github.com/ZHatquai/travel-co2-calculator/pull/1
+- Netlify site travel-co2-calculator connected by the builder, 2026-12-16.
+- GitHub settings: on (builder, 2026-12-16) — Automatically delete head branches.
+- Edit happens in place in the row (Save / Cancel), not in the add form.
+- Scripts are classic (window.EMISSION_FACTORS), not ES modules, so the page also
+  works when opened straight from disk. Poppins loads from Google Fonts; the CSV
+  starts with a UTF-8 byte-order mark so Excel reads it correctly.
 - The page lives in site/ and netlify.toml publishes only that folder, so the
   documents at the repo root are not served (Project Governor, pre-build).
 [Rule: one line per decision made during the build that is not in the spec — prompt
@@ -72,8 +75,8 @@ structures, field formats, naming choices, library picks. Future sessions depend
 these to stay consistent.]
 
 ## Known issues
-- The five factor values are as supplied by the builder; check D12 (builder) compares
-  them with the published 2026 tables.
+- The Poppins font loads from Google Fonts, so each visitor's browser contacts Google
+  (no trip data is sent). Self-hosting the font would remove that if it matters.
 - Owner and backup owner are the same person (Zyad Hatquai), as the builder chose.
 [Rule: bugs, edge cases, and deferred fixes. One line each. Remove when resolved.]
 
