@@ -68,6 +68,7 @@ away.]
 
 ## Build decisions
 - Draft pull request opened: https://github.com/ZHatquai/travel-co2-calculator/pull/1
+- v1.1 draft pull request opened: https://github.com/ZHatquai/travel-co2-calculator/pull/5
 - Netlify site travel-co2-calculator connected by the builder, 2026-12-16.
 - GitHub settings: on (builder, 2026-12-16) — Automatically delete head branches.
 - Edit happens in place in the row (Save / Cancel), not in the add form.
