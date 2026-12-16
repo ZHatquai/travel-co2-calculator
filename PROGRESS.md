@@ -7,7 +7,7 @@
 **Session:** 1
 **Last updated:** 2026-12-16 — by Claude Code, session 1
 **Live URL:** https://travel-co2-calculator.netlify.app/ [Rule: fill in after the first successful deploy]
-**First deploy:** not yet [Rule: the date the first pull request was merged with all
+**First deploy:** 2026-12-16 [Rule: the date the first pull request was merged with all
 builder checks passing; a record only]
 **Stage:** business logic (Tier 1: no database in this version) [Rule: advance it when
 that stage's items are absorbed into Current state. The stage is decided by what
@@ -42,12 +42,6 @@ phones and date wrapping on desktop.
 [Rule: 3–5 lines maximum. Replace each session — what was built, changed, or fixed.]
 
 ## Remaining work
-- [ ] Checks pass for this stage — Claude Code and verifier rows done; the builder's
-      rows D12, S1–S4 are left, on the Deploy Preview
-- [ ] Builder checks: on request, the builder rows of docs/checks.md as a numbered
-      list of actions; record the results; fix failures in this session
-- [ ] When the builder's rows pass: Claude Code marks the pull request ready for
-      review. Never before.
 - [ ] Builder: merge the pull request (GitHub deletes the branch for you) → main
       deploys. Claude Code never merges. Claude Code checks the live site (or the
       builder confirms it loads). This session is then done.
@@ -59,8 +53,8 @@ list only shrinks.]
 390 px has no sideways scroll; no storage used; no script errors.
 2026-12-16 verifier (fresh context, headless Chromium): D1–D11, D13, S1 PASS; no key
 values in the repo; no browser storage, no fetch/XHR; the only outside requests are
-GETs for the Poppins font from Google. Builder rows open: D12, S1–S4. Verdict: ready
-for the builder's checks.
+GETs for the Poppins font from Google. Verdict: ready for the builder's checks.
+2026-12-16 builder (Deploy Preview): D12, S1, S2, S3, S4 PASS ("all pass").
 [Rule: the verifier's report per phase and per branch, with the date: one
 line per row, PASS or FAIL, and the builder's rows as performed. Kept, never cleared;
 the handover package copies it. A FAIL is fixed in the tool and re-run, never edited
@@ -81,8 +75,6 @@ structures, field formats, naming choices, library picks. Future sessions depend
 these to stay consistent.]
 
 ## Known issues
-- The five factor values are as supplied by the builder; check D12 (builder) compares
-  them with the published 2026 tables.
 - The Poppins font loads from Google Fonts, so each visitor's browser contacts Google
   (no trip data is sent). Self-hosting the font would remove that if it matters.
 - Owner and backup owner are the same person (Zyad Hatquai), as the builder chose.

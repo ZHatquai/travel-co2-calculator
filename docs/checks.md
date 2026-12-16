@@ -27,7 +27,7 @@ advance.
 | D9 | Try to add a trip with distance 0, with distance -5, and with the "To" field empty | Each is refused with a message on the field; the list and the total do not change | Claude Code, verifier | PASS 2026-12-16 (Claude Code) · PASS 2026-12-16 (verifier) |
 | D10 | Download CSV with the five trips D1 to D5 | The file is named `business-travel-co2-[today].csv`; it has a header row, five trip rows with the factor used and kg CO2e, a Total row of 294.10 and the source line; a place name containing a comma stays in one column | Claude Code, verifier | PASS 2026-12-16 (Claude Code) · PASS 2026-12-16 (verifier) |
 | D11 | Search the code for each of the five factor values and for "2026" | Each factor value and the source year appear only in the factors file | Claude Code, verifier | PASS 2026-12-16 (Claude Code) · PASS 2026-12-16 (verifier) |
-| D12 | Compare the five factors in the factors file with the published UK Government GHG Conversion Factors 2026 tables | All five match the published values for the named categories | builder | |
+| D12 | Compare the five factors in the factors file with the published UK Government GHG Conversion Factors 2026 tables | All five match the published values for the named categories | builder | PASS 2026-12-16 (builder, Deploy Preview) |
 | D13 | netlify.toml | Matches the stack: HTML/CSS/JS, no build command, publishes the folder holding the page (site/) | Claude Code | PASS 2026-12-16 (Claude Code) · PASS 2026-12-16 (verifier) |
 
 ## Screen checks
@@ -35,10 +35,10 @@ What must be visible and what must happen.
 
 | # | Screen | What must be true | Performed by | Last result |
 |---|--------|-------------------|--------------|-------------|
-| S1 | Calculator, empty | Heading, the form with five fields, the empty-state line, Total 0.00, Download CSV disabled, the source line naming the UK Government GHG Conversion Factors 2026, the car and flight note, the "nothing is saved" reminder | builder, verifier | PASS 2026-12-16 (Claude Code) · PASS 2026-12-16 (verifier) |
-| S2 | Calculator, with trips | Each row shows date, from → to, mode, km, kg CO2e, Edit and Remove; the total is the most prominent number | builder | |
-| S3 | Calculator, on a phone | The form, the list and the total are usable without sideways scrolling | builder | |
-| S4 | Look | SustainOS colours, fonts and tone from the brand skill | builder | |
+| S1 | Calculator, empty | Heading, the form with five fields, the empty-state line, Total 0.00, Download CSV disabled, the source line naming the UK Government GHG Conversion Factors 2026, the car and flight note, the "nothing is saved" reminder | builder, verifier | PASS 2026-12-16 (Claude Code) · PASS 2026-12-16 (verifier) · PASS 2026-12-16 (builder, Deploy Preview) |
+| S2 | Calculator, with trips | Each row shows date, from → to, mode, km, kg CO2e, Edit and Remove; the total is the most prominent number | builder | PASS 2026-12-16 (builder, Deploy Preview) |
+| S3 | Calculator, on a phone | The form, the list and the total are usable without sideways scrolling | builder | PASS 2026-12-16 (builder, Deploy Preview) |
+| S4 | Look | SustainOS colours, fonts and tone from the brand skill | builder | PASS 2026-12-16 (builder, Deploy Preview) |
 
 ## Refusal checks
 Not applicable: no database, no login.
