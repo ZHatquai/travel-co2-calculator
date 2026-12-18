@@ -37,7 +37,7 @@ Repository: `travel-co2-calculator`.
 | `docs/checks.md` | The acceptance checks: each row is a test with an expected result and who performs it | Project Governor, from the spec | Only when the spec changes; results column at every run |
 | `.claude/settings.json` | Makes the assistant start every session in plan mode (it proposes, a person approves, then it builds) | Project Governor | Rarely |
 | `netlify.toml` | How the hosting service publishes the site: only the `site/` folder | Claude Code | The stack changes |
-| `site/` | The page itself: `index.html`, styles, script, and `factors.js`, the one file that holds the five emission factors, their source and year | Claude Code | Every build; a factor change touches `factors.js` only |
+| `site/` | The page itself: `index.html`, styles, script, and `factors.js`, the one file that holds the six emission factors, their source and year | Claude Code | Every build; a factor change touches `factors.js` only |
 
 Nothing secret is in this repo. The tool uses no keys and no database.
 
