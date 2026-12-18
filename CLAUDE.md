@@ -8,7 +8,7 @@ says plan.
 A one-page calculator where Zyad Hatquai adds his business trips (one way or return) and
 sees the kg CO2e of each trip, a train comparison for each flight, and the total; opened through a public Netlify link, no login.
 Tier: 1 — a public page, no database, no login; trips live only in the open tab (D2+A1)
-Spec version governed: v1.1 — the version of docs/product-spec.md these rules
+Spec version governed: v1.2 — the version of docs/product-spec.md these rules
 were derived from.
 Position: Standalone
 
@@ -289,19 +289,20 @@ work. Hard rules that hold even if the skill is not loaded:
 ## Business Rules
 - kg CO2e of a trip = distance_km × the factor of its mode × 2 when Return trip is
   ticked. distance_km is always the one-way distance the user typed.
-- The five factors, their labels and unit basis, the source name ("UK Government GHG
+- The six factors, their labels and unit basis, the source name ("UK Government GHG
   Conversion Factors for Company Reporting") and the year (2026) live in one file,
   site/factors.js, and nowhere else. The dropdown, the calculation, the train
   comparison, the source line, the notes and the CSV all read from it; factors.js also
   marks which modes are flights. Values: car petrol 0.16152, car electric
-  0.02686 (per vehicle km); train 0.03092, domestic flight 0.22928, short-haul
-  flight 0.12786 (per passenger km). Labels exactly as in spec Section 9.
+  0.02686 (per vehicle km); train (national rail) 0.03092, train (international
+  rail) 0.01135, domestic flight 0.22928, short-haul flight 0.12786 (per passenger
+  km). Labels exactly as in spec Section 9.
 - Shown with 2 decimals and a dot decimal separator. The total is the sum of the
   unrounded trip values, then rounded to 2 decimals.
 - Return trip: a tick box in the add form and in edit, unticked by default, optional;
   a return trip is marked "Return" in the list.
 - Train comparison, flights only (domestic and short-haul), on screen only: "By train:
-  [x] kg CO2e, saves [y] kg", train = distance_km × train factor (× 2 if return),
+  [x] kg CO2e, saves [y] kg", train = distance_km × national rail factor (× 2 if return),
   saving = flight kg − train kg, both from unrounded values. Per flight row only; no
   summary line. Note on the page: "The train comparison uses the same distance as the
   flight, so it is an estimate."
@@ -325,7 +326,8 @@ Out of scope — do not build:
 - A login of any kind
 - Automatic distance lookup from "from" and "to" (including through Google)
 - A summary line "if all flights were by train"; train figures in the CSV
-- Any travel mode beyond the five
+- Any travel mode beyond the six
+- A train comparison based on international rail (flights compare to national rail)
 
 ## Reference Docs
 Read before building the related part:
