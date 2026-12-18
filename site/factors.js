@@ -31,6 +31,12 @@ window.EMISSION_FACTORS = {
       unit: "per passenger km",
     },
     {
+      id: "train-international",
+      label: "Train (international rail)",
+      factor: 0.01135,
+      unit: "per passenger km",
+    },
+    {
       id: "flight-domestic",
       label: "Domestic flight (average passenger, with radiative forcing)",
       factor: 0.22928,
