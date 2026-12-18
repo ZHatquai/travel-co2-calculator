@@ -73,6 +73,7 @@ away.]
 ## Build decisions
 - Draft pull request opened: https://github.com/ZHatquai/travel-co2-calculator/pull/1
 - v1.1 draft pull request opened: https://github.com/ZHatquai/travel-co2-calculator/pull/5
+- v1.2 draft pull request opened: https://github.com/ZHatquai/travel-co2-calculator/pull/6
 - Spec v1.2 (2026-12-18): international rail added as the sixth mode, read from the
   published 2026 full set; the flight comparison stays on national rail (builder's choice).
 - Netlify site travel-co2-calculator connected by the builder, 2026-12-16.
