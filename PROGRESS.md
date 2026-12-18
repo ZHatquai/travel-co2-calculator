@@ -42,7 +42,7 @@ factors.js; ran D1–D23 and S1 in headless Chromium.
 [Rule: 3–5 lines maximum. Replace each session — what was built, changed, or fixed.]
 
 ## Remaining work
-- [ ] Builder's rows D12 and S1–S6 on the v1.2 Deploy Preview.
+- [ ] None for v1.2; next change from the Backlog in a new session.
 [Rule: completed items leave this list and are absorbed into Current state. This
 list only shrinks.]
 
@@ -65,6 +65,7 @@ modes; phone 390 px no sideways scroll; no storage; no script errors.
 no key values; no storage, fetch, XHR or beacon; only Poppins GETs. Noted: the 2.0
 file check does not pass (1.x format, on the Backlog). Verdict: ready for the
 builder's checks (D12, S1–S6).
+2026-12-18 builder, v1.2 (Deploy Preview): D12, S1, S2, S3, S4, S5, S6 PASS ("pass").
 [Rule: the verifier's report per phase and per branch, with the date: one
 line per row, PASS or FAIL, and the builder's rows as performed. Kept, never cleared;
 the handover package copies it. A FAIL is fixed in the tool and re-run, never edited
