@@ -4,8 +4,8 @@
 > anything. Update it at every save point. Replace content — do not append.
 > History lives in git.
 
-**Session:** 3
-**Last updated:** 2026-12-18 — by Claude Code, session 3
+**Session:** 4
+**Last updated:** 2026-12-19 — by Claude Code, session 4
 **Live URL:** https://travel-co2-calculator.netlify.app/ [Rule: fill in after the first successful deploy]
 **First deploy:** 2026-12-16 [Rule: the date the first pull request was merged with all
 builder checks passing; a record only]
@@ -72,6 +72,7 @@ the handover package copies it. A FAIL is fixed in the tool and re-run, never ed
 away.]
 
 ## Build decisions
+- Plugin 2.0 move: not today (2026-12-19); asked again at the next session start.
 - Draft pull request opened: https://github.com/ZHatquai/travel-co2-calculator/pull/1
 - v1.1 draft pull request opened: https://github.com/ZHatquai/travel-co2-calculator/pull/5
 - v1.2 draft pull request opened: https://github.com/ZHatquai/travel-co2-calculator/pull/6
